@@ -1,0 +1,19 @@
+Adapt controller/service wiring in your project:
+
+GET /books/new:
+  model.addAttribute("authors", authorRepository.findAll());
+  model.addAttribute("book", new Book());
+  return "book-form";
+
+POST /books:
+  Author author = authorRepository.findById(authorId)
+      .orElseThrow(() -> new IllegalArgumentException("Invalid author"));
+  book.setAuthor(author);
+  bookRepository.save(book);
+  return "redirect:/books";
+
+GET /books:
+  model.addAttribute("books", bookRepository.findAll());
+  return "book-list";
+
+Add an integration test that saves an Author, saves a Book linked to it, reloads the Book, and asserts the author ID/name persists. Use a fetch join/EntityGraph if needed to avoid lazy-loading issues.
